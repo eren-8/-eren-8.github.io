@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanmay Kulkarni, AI Backend Engineer</title>
+<meta name="description" content="AI Backend Engineer in Pune. Builds retrieval and LLM systems in Python. Named co-inventor on a pending US patent for multi-hop agentic RAG.">
+<meta property="og:title" content="Tanmay Kulkarni, AI Backend Engineer">
+<meta property="og:description" content="Retrieval and LLM systems in Python. Scroll through a 500-page contract being answered.">
+<meta name="theme-color" content="#1a34dc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--blue:#1a34dc;--ink:#0c1245;--yellow:#ffe338;--pink:#ff9ccb;--soft:#4a5080;--line:#c9cde6;--gut:max(5vw,20px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--blue);color:#fff;font:400 18px/1.55 "Familjen Grotesk","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px)}
+h3{font-size:clamp(25px,2.6vw,36px)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+ul{padding-left:1.1em}li+li{margin-top:10px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+mark,.y,.p{color:var(--ink);background:var(--yellow);padding:.02em .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.p{background:var(--pink)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* 3D stage: fixed behind the opening, the walkthrough and the footer */
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.veil{position:relative;z-index:1}
+.veil::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--blue) 26%,#1a34dcd9 36%,#1a34dc00 56%)}
+.no3d #scene{display:none}
+
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:18px var(--gut)}
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top button{margin-left:auto;background:var(--blue);border:0;padding:0 16px}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px var(--gut) 60px}
+.hero h1{font-size:clamp(60px,10vw,164px);line-height:.86;letter-spacing:-.05em}
+.hero p{max-width:27em;margin-top:28px;font-size:clamp(18px,1.55vw,23px);line-height:1.42}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:30px;font-weight:600}
+.links a{min-height:48px;display:inline-flex;align-items:center}
+.links .main{background:var(--yellow);color:var(--ink);padding:0 24px;text-decoration:none}
+.links .main:hover{background:#fff}
+
+.step{min-height:165svh;padding:0 var(--gut)}
+.step>div{position:sticky;top:0;min-height:100svh;max-width:min(35vw,500px);display:flex;flex-direction:column;justify-content:center}
+.step p{margin-top:18px;font-size:clamp(18px,1.45vw,21px)}
+.step .q{font-size:clamp(20px,1.8vw,26px);line-height:1.5;font-weight:500}
+.step .note{font-size:15px;opacity:.85}
+
+/* solid sections */
+.band{position:relative;z-index:2;padding:clamp(72px,10vw,150px) var(--gut)}
+.band>*{max-width:1320px;margin-inline:auto}
+.white{background:#fff;color:var(--ink)}
+.yellow{background:var(--yellow);color:var(--ink)}
+.inkb{background:var(--ink)}
+.lede{font-size:clamp(19px,1.7vw,24px);line-height:1.42;margin-top:22px}
+.lede span{display:block;max-width:36em}
+
+.time{margin-top:clamp(40px,6vw,80px)}
+.time div{display:flex;align-items:center;gap:18px;margin-top:14px}
+.time i{display:block;height:clamp(64px,9vw,124px);flex:none}
+.before i{width:100%;background:linear-gradient(90deg,var(--blue) 66.7%,#8d9bf3 66.7%)}
+.after i{width:5.56%;background:linear-gradient(90deg,var(--yellow) 50%,#fff0a0 50%);box-shadow:inset 0 0 0 2px var(--ink)}
+.time .before{position:relative}
+.time b{font-size:clamp(28px,5vw,72px);line-height:1;letter-spacing:-.03em;font-weight:700}
+.time .before b{position:absolute;left:.4em;color:#fff}
+.small{font-size:16px;color:var(--soft);margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(48px,6vw,88px)}
+.facts b{display:block;font-size:clamp(48px,7vw,104px);line-height:1;letter-spacing:-.045em}
+.facts p{margin-top:10px;max-width:19em}
+
+.patent{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px 7vw;align-items:end}
+.patent h2{font-size:clamp(38px,6.4vw,92px);letter-spacing:-.04em}
+
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 7vw;align-items:center;margin-top:clamp(64px,8vw,120px)}
+.proj p{margin-top:16px;max-width:33em}
+.proj .meta{font-size:16px;color:var(--soft)}
+.fig{background:var(--blue);color:#fff;padding:clamp(22px,3vw,44px)}
+.fig p{margin:0 0 20px;font-weight:600}.fig .cap{font-size:15px;font-weight:400;margin:22px 0 0}
+.deps{display:flex;flex-wrap:wrap;gap:10px}
+.deps span{border:1.5px solid #ffffff80;padding:9px 14px;font-size:16px;line-height:1.3}
+.deps .hit{flex-basis:100%;background:var(--pink);border-color:var(--pink);color:var(--ink);font-size:18px;padding:16px 18px}
+.deps .hit b{display:block;font-size:1.5em;letter-spacing:-.02em}
+.bars div{position:relative;display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 16px;margin-top:10px;font-weight:600;background:linear-gradient(90deg,var(--c) var(--w),#ffffff24 var(--w));color:var(--ink)}
+.bars div b{color:#fff}
+
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 6vw;padding:44px 0;border-top:2px solid var(--ink)}
+.jobs{margin-top:clamp(40px,5vw,72px)}
+.job .meta{margin-top:12px;color:var(--soft);font-size:17px}
+.job ul{max-width:44em}
+
+.skills{margin-top:clamp(36px,4vw,60px)}
+.skills div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 6vw;padding:22px 0;border-top:1px solid #ffffff4d}
+.skills dt{font-weight:500;color:#c6ccf5}
+.skills dd{font-size:clamp(20px,2vw,28px);line-height:1.32;font-weight:500}
+
+form{display:flex;gap:0;margin-top:36px;border:2px solid var(--ink)}
+input{flex:1;height:72px;border:0;padding:0 22px;font-size:clamp(20px,2.2vw,30px);background:#fff;border-radius:0}
+form button{border:0;background:var(--ink);color:#fff;padding:0 clamp(18px,3vw,40px);font-weight:600}
+form button:hover{background:var(--blue)}
+.examples{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+.examples button{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+#hits{min-height:330px;margin-top:26px}
+.res{padding:20px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.7vw,23px);line-height:1.5}
+.res small{display:block;font-size:16px;color:var(--soft);margin-top:4px}
+
+footer{min-height:100svh;padding:90px var(--gut);display:flex;flex-direction:column;justify-content:center}
+footer h2{font-size:clamp(46px,7vw,112px);letter-spacing:-.045em;max-width:7em}
+
+@media(max-width:899px){
+  body{font-size:17px}
+  .veil::before{display:none}
+  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#1a34dc00 40%,#1a34dce6 56%,var(--blue) 64%)}
+  .hero,footer{justify-content:flex-end;padding-bottom:36px}
+  .hero p{margin-top:18px}.links{margin-top:18px;gap:2px 22px}
+  .step{padding:0}
+  .step>div{max-width:none;justify-content:flex-end;padding:0 var(--gut) 40px}
+  .step p{margin-top:12px;font-size:17px}.step .q{font-size:18px}
+  .patent,.proj,.job,.skills div{grid-template-columns:minmax(0,1fr)}
+  .top .sec{display:none}
+}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}form button{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body::before{display:none}#scene,.top,.step .note,form,.examples,#hits,.find{display:none}body,.veil,.band,.fig{background:#fff!important;color:#000}.veil::before{display:none}.hero,.step,.step>div,footer{min-height:0;position:static;padding-block:14px;max-width:none}.band{padding-block:24px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Page">
+  <a class="sec" href="#work">Results</a><a class="sec" href="#projects">Projects</a><a class="sec" href="#experience">Experience</a><a class="sec" href="#ask">Search</a>
+  <button id="motion" type="button">Pause motion</button>
+</nav>
+
+<main>
+<header class="hero veil">
+  <h1>Tanmay<br>Kulkarni</h1>
+  <p>AI Backend Engineer in Pune and Specialist Programmer L2 at Infosys. I build systems that read 500-page contracts and answer questions about them in minutes.</p>
+  <div class="links"><a class="main" href="mailto:tanmaysk8@gmail.com">Email me</a><a href="https://github.com/eren-8">GitHub</a><a href="https://www.linkedin.com/in/tanmay-s-kulkarni/">LinkedIn</a></div>
+</header>
+
+<section class="step veil"><div>
+  <h2>Decompose</h2>
+  <p class="q">“<span class="y">Which penalties apply if delivery slips</span>, and <span class="p">which clauses override them?</span>”</p>
+  <p>One question over 500 pages is really two. The system splits it before it searches.</p>
+  <p class="note">Example question, made up for illustration.</p>
+</div></section>
+<section class="step veil"><div>
+  <h2>Retrieve</h2>
+  <p>Both parts search in parallel. BM25 finds the exact words and embeddings find the same meaning in different words.</p>
+</div></section>
+<section class="step veil"><div>
+  <h2>Rerank</h2>
+  <p>Candidates are scored against the question. The best pages move to the front and weak matches are dropped.</p>
+</div></section>
+<section class="step veil"><div>
+  <h2>Compress, then hop</h2>
+  <p>Context is trimmed to the clauses that matter. When one clause refers to another, the system goes back for that page too.</p>
+</div></section>
+<section class="step veil"><div>
+  <h2>Synthesise</h2>
+  <p>What comes out is one structured answer, written from the retrieved clauses.</p>
+</div></section>
+
+<section class="band white" id="work">
+  <h2>Hours of contract review, down to minutes</h2>
+  <p class="lede"><span>I architected and productionised this system at Infosys. It is commercially deployed for GE Vernova.</span></p>
+  <div class="time">
+    <div class="before"><i></i><b>2–3 hours before</b></div>
+    <div class="after"><i></i><b>5–10 minutes now</b></div>
+  </div>
+  <p class="small">Processing time per contract, drawn to scale. The lighter part of each bar is the range.</p>
+  <div class="facts">
+    <div><b>97%</b><p>less processing time from start to finish</p></div>
+    <div><b>99%</b><p>fewer tokens, from millions to about 100K per contract</p></div>
+    <div><b>500+</b><p>pages in a single enterprise contract</p></div>
+  </div>
+</section>
+
+<section class="band yellow">
+  <div class="patent">
+    <h2>Multi-Hop Agentic RAG for Enterprise Contract Analysis</h2>
+    <p class="lede">US patent, filed in 2026 by GE Vernova and currently pending. I am a named <span style="white-space:nowrap">co-inventor</span>. It covers agentic retrieval, multi-hop reasoning and efficient LLM orchestration.</p>
+  </div>
+</section>
+
+<section class="band white" id="projects">
+  <h2>Projects</h2>
+  <article class="proj" data-src="Ripple">
+    <div>
+      <h3>Ripple tells you who your release will break</h3>
+      <p data-doc>A Python command-line tool and GitHub Action. It runs the test suites of dependent projects in isolated Docker containers against two versions of a library, reports what broke and points to the likely cause.</p>
+      <p data-doc>A React and TypeScript dashboard shows past and running checks with live updates.</p>
+      <p class="meta">Open source, 2026. Built with AI assistance.</p>
+      <p><a href="https://github.com/eren-8/ripple-check">Ripple on GitHub</a></p>
+    </div>
+    <div class="fig">
+      <p>werkzeug 2.3.7 to 3.0.0</p>
+      <div class="deps"><span class="hit"><b>flask-login breaks</b>url_decode was removed</span><span>flask</span><span>tensorboard</span><span>moto</span><span>functions-framework</span><span>jupyterlab-server</span><span>sendgrid</span><span>flask-cors</span></div>
+      <p class="cap">Replay of a real release. No breakage found in the seven outlined projects.</p>
+    </div>
+  </article>
+  <article class="proj" data-src="Docmill">
+    <div>
+      <h3>Docmill turns documents into clean Markdown</h3>
+      <p data-doc>A Rust command-line tool, library and HTTP server. It converts PDF, Word, PowerPoint, Excel, EPUB and HTML into Markdown, JSON or search-ready chunks, with optional OCR.</p>
+      <p class="meta">Open source, 2026. Built with AI assistance.</p>
+      <p><a href="https://github.com/eren-8/docmill">Docmill on GitHub</a></p>
+    </div>
+    <div class="fig">
+      <p>Overall score on 100 held-out PDFs</p>
+      <div class="bars"><div style="--w:89.5%;--c:var(--yellow)">Docmill<b style="color:var(--ink);margin-right:10.5%">0.895</b></div><div style="--w:89.2%;--c:#fff">docling<b style="color:var(--ink);margin-right:10.8%">0.892</b></div><div style="--w:76.1%;--c:#fff">pymupdf4llm<b style="color:var(--ink);margin-right:23.9%">0.761</b></div></div>
+      <p class="cap">From the public opendataloader-bench. Higher is better, 1 is perfect.</p>
+    </div>
+  </article>
+  <article class="proj" data-src="LLM Deep Search and Evaluation Toolkit">
+    <h3>LLM Deep Search and Evaluation Toolkit</h3>
+    <div>
+      <p data-doc style="margin-top:0">An enterprise prototype for document search: retrieval, reranking, web-search augmentation and grounded answers with Azure OpenAI.</p>
+      <p data-doc>It scores itself against ground-truth QA datasets with custom metrics, and reports model accuracy and retrieval quality.</p>
+      <p class="meta">Enterprise AI prototype, 2025.</p>
+    </div>
+  </article>
+</section>
+
+<section class="band white" id="experience" style="padding-top:0">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <article class="job" data-src="Infosys">
+      <div><h3>Infosys</h3><p class="meta">Specialist Programmer L2, Pune<br>Nov 2024 to present<br>Promoted in July 2026</p></div>
+      <ul>
+        <li>Architected and productionised a multi-hop agentic RAG system for multi-document contract analysis, deployed for GE Vernova.</li>
+        <li>Led technical engagement with GE Vernova: design reviews, requirement workshops, solution discussions and sign-off.</li>
+        <li>Implemented query decomposition, parallel and hierarchical retrieval, reranking and compression, cutting processing time from 2–3 hours to 5–10 minutes.</li>
+        <li>Engineered cost-aware LLM orchestration with LiteLLM and Azure OpenAI, reducing token usage from millions to about 100K per contract.</li>
+        <li>Designed hybrid search with Azure embeddings and BM25, improving precision on complex multi-clause queries.</li>
+        <li>Built RAG evaluation on ground-truth datasets, and mentored junior engineers on async Python, evaluation and code quality.</li>
+      </ul>
+    </article>
+    <article class="job" data-src="KPIT Technologies">
+      <div><h3>KPIT Technologies</h3><p class="meta">Software Trainee, Pune<br>Dec 2023 to Nov 2024</p></div>
+      <ul>
+        <li>Developed diagnostic and automation modules for automotive software in Modern C++ and Python.</li>
+        <li>Applied object-oriented design, STL, memory management, multithreading and performance optimisation.</li>
+        <li>Debugged complex runtime issues with structured root-cause analysis.</li>
+      </ul>
+    </article>
+    <article class="job" data-src="Education">
+      <div><h3>Savitribai Phule Pune University</h3><p class="meta">2020 to 2024</p></div>
+      <ul><li>B.E. Computer Engineering with Honors in Data Science. CGPA 9.03 out of 10.</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band inkb">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>AI and LLM</dt><dd>Agentic RAG, LLM orchestration, prompt engineering, NLP, PyTorch, TensorFlow, Scikit-learn</dd></div>
+    <div><dt>Retrieval and evaluation</dt><dd>Hybrid search, reranking, RAG evaluation, automated benchmarking</dd></div>
+    <div><dt>Backend</dt><dd>Python, C++, SQL, FastAPI, AsyncIO, REST APIs, WebSockets, streaming, SQLAlchemy, Redis</dd></div>
+    <div><dt>Data</dt><dd>PostgreSQL, pgvector, Qdrant, SQLite</dd></div>
+    <div><dt>Cloud and delivery</dt><dd>Azure, Azure OpenAI, Azure Document Intelligence, AWS, Docker, Kubernetes, Helm, Linux, GitHub Actions</dd></div>
+    <div><dt>AI-assisted projects</dt><dd>JavaScript, TypeScript, React, Rust</dd></div>
+  </dl>
+</section>
+
+<section class="band white find" id="ask">
+  <h2>Search my experience</h2>
+  <p class="lede"><span>A small BM25 index of this page, running in your browser. It only returns lines you can find above.</span></p>
+  <form id="form"><input id="q" aria-label="Search my experience" value="LLM cost" autocomplete="off"><button>Search</button></form>
+  <div class="examples" id="examples"></div>
+  <div id="hits" aria-live="polite"></div>
+</section>
+</main>
+
+<footer class="veil">
+  <h2>Have a hard document problem?</h2>
+  <div class="links"><a class="main" href="mailto:tanmaysk8@gmail.com">tanmaysk8@gmail.com</a><a href="https://github.com/eren-8">GitHub</a><a href="https://www.linkedin.com/in/tanmay-s-kulkarni/">LinkedIn</a></div>
+</footer>
+
+<script>
+/* ---- BM25 search. The index is read from the page, so editing the HTML above updates it. ---- */
+{
+const $=s=>document.querySelector(s);
+const DOCS=[...document.querySelectorAll('[data-src] li,[data-src] [data-doc]')].map(e=>({src:e.closest('[data-src]').dataset.src,text:e.textContent}))
+ .concat([...document.querySelectorAll('.skills div')].map(d=>({src:'Skills, '+d.children[0].textContent,text:d.children[1].textContent})),
+ [{src:'Patent',text:'Named co-inventor on a pending US patent for multi-hop agentic RAG for enterprise contract analysis, filed by GE Vernova.'}]);
+const STOP=new Set('a an and are as at be by did do does for from have how i in is it its me my of on or the to use used was what when where which who with you your'.split(' '));
+const stem=w=>w.replace(/(ing|ed|es|s)$/,'');
+const tok=s=>(s.toLowerCase().match(/[a-z0-9+]+/g)||[]).filter(w=>!STOP.has(w)).map(stem);
+const ALIAS={cost:'token',speed:'time',latency:'time',leadership:'led mentored',client:'ge vernova',education:'engineering cgpa',degree:'engineering cgpa',database:'postgresql sqlite qdrant pgvector',databases:'postgresql sqlite qdrant pgvector',frontend:'react typescript'};
+const index=DOCS.map(d=>tok(d.src+' '+d.text)),avg=index.reduce((n,d)=>n+d.length,0)/index.length;
+const search=q=>{
+  const terms=[...new Set(tok(q.toLowerCase().replace(/[a-z]+/g,w=>Object.hasOwn(ALIAS,w)?w+' '+ALIAS[w]:w)))];
+  return index.map((d,i)=>{
+    let score=0;
+    for(const t of terms){
+      const f=d.filter(w=>w===t).length;if(!f)continue;
+      const n=index.filter(x=>x.includes(t)).length;
+      score+=Math.log(1+(index.length-n+.5)/(n+.5))*f*2.2/(f+1.2*(.25+.75*d.length/avg));
+    }
+    return{...DOCS[i],score,terms};
+  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+};
+const ask=q=>{
+  const r=search(q);
+  $('#hits').innerHTML=r.length?r.map(h=>`<div class="res">${h.text.replace(/[A-Za-z0-9+]+/g,w=>h.terms.includes(stem(w.toLowerCase()))?`<mark>${w}</mark>`:w)}<small>${h.src}</small></div>`).join(''):'<p class="res">Nothing on this page matches that. Email me and ask.</p>';
+};
+$('#form').onsubmit=e=>{e.preventDefault();ask($('#q').value)};
+['LLM cost','Client leadership','Databases','Rust'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{$('#q').value=t;ask(t)};$('#examples').append(b)});
+ask('LLM cost');
+}
+</script>
+
+<script type="module">
+/* ---- One contract, 500 sheets. Scrolling moves every sheet through the pipeline. ---- */
+const root=document.documentElement,btn=document.querySelector('#motion');
+let saved=null;try{saved=localStorage.getItem('motion')}catch{}
+let still=saved?saved==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;
+const label=()=>btn.textContent=still?'Play motion':'Pause motion';label();
+btn.onclick=()=>{still=!still;try{localStorage.setItem('motion',still?'off':'on')}catch{}label()};
+try{
+const T=await import('three');
+await Promise.race([document.fonts.load('700 40px "Familjen Grotesk"'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+const BLUE=0x1a34dc,N=500,FLY=64,PICK=24,H=1.414;
+const {lerp,clamp,smoothstep}=T.MathUtils;
+let seed=7;const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rnd=(a,b)=>a+rand()*(b-a);
+
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('#scene'),antialias:true,powerPreference:'high-performance'});
+const small=innerWidth<900;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();scene.background=new T.Color(BLUE);scene.fog=new T.Fog(BLUE,16,34);
+const camera=new T.PerspectiveCamera(35,1,.1,90);
+scene.add(new T.HemisphereLight(0xf1f3ff,0x7f90ff,1.95));
+const sun=new T.DirectionalLight(0xfffaf0,2.3);sun.position.set(-5,9,9);sun.castShadow=true;
+sun.shadow.mapSize.setScalar(small?1024:2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});
+sun.shadow.bias=-.0006;sun.shadow.normalBias=.025;sun.shadow.radius=5;scene.add(sun);
+const world=new T.Group();scene.add(world);
+
+/* printed pages: eight layouts side by side in one texture, 25 lines to a page */
+const PW=512,PH=724,LINE=PH/25;
+const HEADS=['14. Delivery','22. Liquidated damages','31. Order of precedence','Schedule C','9. Acceptance','17. Force majeure','26. Limits of liability','38. Variations'];
+const WORDS='the supplier shall deliver each unit on or before the agreed date and where delivery is delayed the purchaser may recover damages at the rate stated in this clause subject to the limits set out elsewhere in the agreement unless otherwise agreed in writing by both parties'.split(' ');
+const fnt=(w,s)=>`${w} ${s}px "Familjen Grotesk","Segoe UI",sans-serif`;
+const paper=document.createElement('canvas');paper.width=PW*8;paper.height=PH;
+{const g=paper.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW*8,PH);
+ for(let v=0;v<8;v++){
+  const x=v*PW+62;let w=v*7;
+  g.fillStyle='#0c1245';g.font=fnt(700,34);g.fillText(HEADS[v],x,LINE*3);
+  g.font=fnt(500,17);g.fillStyle='#454b78';
+  for(let l=5;l<23;l++){
+    if(l%6===4)continue;
+    if(v===3&&l>5&&l<16){g.fillStyle='#c9cde6';g.fillRect(x,l*LINE-19,388,1.5);g.fillStyle='#454b78';g.fillText(WORDS[(l*3)%WORDS.length]+' '+WORDS[(l*5)%WORDS.length],x,l*LINE);g.fillText(String(l*137%900),x+320,l*LINE);continue}
+    let s='';const max=l%6===3?210:388;
+    while(g.measureText(s+WORDS[w%WORDS.length]).width<max)s+=WORDS[w++%WORDS.length]+' ';
+    g.fillText(s,x,l*LINE);
+  }
+  g.fillText(String(41+v*53),x+180,LINE*24.2);
+ }}
+const tex=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+
+/* sheets: bent in the vertex shader, highlighted in the fragment shader */
+const geo=new T.PlaneGeometry(1,H,1,small?10:16);
+const attr=(n,size=1)=>{const a=new T.InstancedBufferAttribute(new Float32Array(N*size),size);geo.setAttribute(n,a);return a};
+const aLook=attr('aLook',4),aVar=attr('aVar');aLook.setUsage(T.DynamicDrawUsage); /* curl, highlight, colour, fade */
+const BEND=`float cv=abs(aLook.x)<.001?.001:aLook.x;float an=position.y*cv;`;
+const mat=new T.MeshLambertMaterial({map:tex(paper),side:T.DoubleSide});
+mat.onBeforeCompile=s=>{
+  s.vertexShader='attribute vec4 aLook;attribute float aVar;varying vec4 vLook;varying vec2 vPage;varying float vTone;\n'+s.vertexShader
+   .replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv=vec2((uv.x+floor(aVar))/8.,uv.y);vTone=fract(aVar);vPage=uv;vLook=aLook;')
+   .replace('#include <beginnormal_vertex>',BEND+'vec3 objectNormal=vec3(0.,-sin(an),cos(an));')
+   .replace('#include <begin_vertex>','vec3 transformed=vec3(position.x,sin(an)/cv,(1.-cos(an))/cv);');
+  s.fragmentShader='varying vec4 vLook;varying vec2 vPage;varying float vTone;\n'+s.fragmentShader
+   .replace('#include <map_fragment>',`#include <map_fragment>
+    if(!gl_FrontFacing)diffuseColor.rgb=vec3(.93,.94,1.);
+    else{
+      float r=(1.-vPage.y)*25.-10.22;float ln=floor(r);
+      if(ln>=0.&&ln<5.&&fract(r)<.9&&vPage.x>.1&&vPage.x<.1+.8*clamp(vLook.y*5.-ln,0.,1.))
+        diffuseColor.rgb*=mix(vec3(1.,.8,.05),vec3(1.,.33,.6),vLook.z);
+    }
+    diffuseColor.rgb*=mix(vec3(.74,.79,.95),vec3(1.),vTone);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.09,.62),vLook.w);`);
+};
+const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
+depth.onBeforeCompile=s=>{s.vertexShader='attribute vec4 aLook;\n'+s.vertexShader.replace('#include <begin_vertex>',BEND+'vec3 transformed=vec3(position.x,sin(an)/cv,(1.-cos(an))/cv);')};
+const sheets=new T.InstancedMesh(geo,mat,N);sheets.customDepthMaterial=depth;sheets.castShadow=sheets.receiveShadow=true;sheets.frustumCulled=false;world.add(sheets);
+
+/* the answer page */
+const ans=document.createElement('canvas');ans.width=1024;ans.height=1448;
+{const g=ans.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1024,1448);
+ const X=96;let y=170;
+ const para=(parts,size,gap)=>{g.font=fnt(500,size);let x=X;
+  for(const [str,hl] of parts)for(const w of str.split(' ')){const ww=g.measureText(w+' ').width;if(x+ww>940){x=X;y+=size*1.45}
+   if(hl){g.fillStyle=hl;g.fillRect(x-5,y-size*.92,ww+4,size*1.24)}g.fillStyle='#0c1245';g.fillText(w,x,y);x+=ww}
+  y+=size*1.45+gap};
+ g.fillStyle='#0c1245';g.font=fnt(700,96);g.fillText('Answer',X,y);y+=110;
+ const Y='#ffe338',P='#ff9ccb';
+ para([['Late delivery triggers'],['liquidated damages',Y],['for each week of delay, up to a cap.']],46,46);
+ g.font=fnt(700,40);g.fillText('What applies',X,y);y+=62;
+ para([['Clause 14 sets the delivery date.']],40,6);para([['Clause 22',Y],['sets the weekly rate and the cap.']],40,46);
+ g.font=fnt(700,40);g.fillStyle='#0c1245';g.fillText('What overrides it',X,y);y+=62;
+ para([['Clause 31',P],['puts Schedule C first where the two conflict.']],40,6);para([['Schedule C',P],['replaces the rate for spare parts.']],40,46);
+ g.fillStyle='#4a5080';g.font=fnt(500,30);g.fillText('Illustrative answer. Sources: 14, 22, 31, Schedule C',X,1360);}
+const answer=new T.Mesh(new T.PlaneGeometry(1,H),new T.MeshLambertMaterial({map:tex(ans),side:T.DoubleSide}));answer.castShadow=answer.receiveShadow=true;world.add(answer);
+
+/* where each sheet belongs in each stage */
+const STAGES=6,E=new T.Euler();
+const pose=(x,y,z,rx,ry,rz,s,curl=0,hl=0,fade=0)=>({p:new T.Vector3(x,y,z),q:new T.Quaternion().setFromEuler(E.set(rx,ry,rz)),s,curl,hl,fade});
+const COLS=32,ROWS=16,order=[...Array(N).keys()].sort(()=>rand()-.5),rank=new Map(order.slice(0,PICK+1).map((n,r)=>[n,r]));
+const HOP=[[-1.6,1.5],[1.1,1.25],[-1.25,-1.3],[1.35,-1.75]];
+const S=[...Array(N)].map((_,i)=>{
+  const k=rank.get(i)??99,tone=k%2,out=[];
+  /* clauses 14, 22, 31 and Schedule C are the four that end up in the answer */
+  const h=[0,2,1][k]??(k===PICK?3:-1);
+  aVar.setX(i,(h>=0?h:k<PICK?4+(k>>1)%4:i%8)+(k<=PICK?.99:rnd(.1,.99)));
+  /* 0 stack */
+  const y=-2.9+(i-FLY)*.0078;
+  out.push(pose(rnd(-.035,.035),y,rnd(-.035,.035),-Math.PI/2,0,.5+Math.sin(i*.021)*.1+rnd(-.03,.03)+(rand()<.05?rnd(-.2,.2):0),2.5));
+  /* 1 curved wall of all pages */
+  const c=i%COLS-COLS/2+.5,r=Math.floor(i/COLS)-ROWS/2+.5,th=c*.062;
+  const wall=(z,f)=>pose(Math.sin(th)*9,-r*.8,9-Math.cos(th)*9*1.0+z-1,0,-th,0,.52,.12,0,f);
+  out.push(wall(0,0));
+  /* 2 candidates come forward in two groups */
+  if(k<PICK){const g=Math.floor(k/2),cx=tone?1.75:-1.75;out.push(pose(cx+(g%3-1)*1.05,2.3-Math.floor(g/3)*1.52,1.6+rnd(-.25,.35),rnd(-.05,.05),tone?-.14:.14,rnd(-.05,.05),.94,.2,1))}
+  else out.push(wall(-2.2,.72));
+  /* 3 ranked, best in front; the rest fall */
+  const drop=()=>pose(rnd(-7,7),rnd(-24,-18),rnd(-3,3),rnd(-2,2),rnd(-2,2),rnd(-2,2),.5,.8,0,.5);
+  if(k<8)out.push(pose(-1.45+k*.56,-.85+k*.42,3-k*.85,-.04,.42,0,2.35-k*.05,.14,1));
+  else out.push(drop());
+  /* 4 three pages stay, a fourth is fetched */
+  out.push(h>=0?pose(HOP[h][0],HOP[h][1],1+h*.12,0,h%2?-.16:.16,[.05,-.05,-.04,.05][h],1.75,.18,1):drop());
+  /* 5 sources fanned out behind the answer */
+  out.push(h>=0?pose((h-1.5)*.92+.1,.15-Math.abs(h-1.5)*.16,-.6-h*.06,0,0,-(h-1.5)*.17,2.9,.05,1):drop());
+  return{out,tone:k===PICK?1:tone,delay:rand(),a:rnd(0,6.28),b:rnd(.6,1.4),lift:0};
+});
+
+/* thread linking the hop pages */
+const thread=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(HOP.map(([x,y],h)=>new T.Vector3(x,y-.93,1.5+h*.12)),false,'catmullrom',.6),160,.028,8),new T.MeshLambertMaterial({color:0xffe338,emissive:0x6b5a00}));
+thread.castShadow=true;world.add(thread);const threadLen=thread.geometry.index.count;
+const pins=HOP.map(([x,y],h)=>{const m=new T.Mesh(new T.SphereGeometry(.085,20,14),thread.material);m.position.set(x,y-.93,1.5+h*.12);m.castShadow=true;world.add(m);return m});
+
+/* loose sheets rising from the stack */
+const Q=new T.Quaternion(),V=new T.Vector3();
+function live(i,stage,time,P){
+  const s=S[i].out[stage];
+  if(stage||i>=FLY){P.p.copy(s.p);P.q.copy(s.q);P.s=s.s;P.curl=s.curl;P.hl=s.hl;P.fade=s.fade;return}
+  const u=(i/FLY+time*.012)%1,a=u*8.5+.6,rad=.15+Math.pow(u,.8)*3.3;
+  P.p.set(Math.cos(a)*rad,.55+u*4.6,Math.sin(a)*rad);
+  P.q.setFromEuler(E.set(-Math.PI/2+Math.sin(a*1.3+S[i].a*.4)*u*1.5,Math.cos(a+S[i].a*.5)*u*1.1,.5-a*.8));
+  P.s=1.25*smoothstep(u,0,.08)*(1-smoothstep(u,.88,1));P.curl=.35+u*.9;P.hl=0;P.fade=0;
+}
+
+/* scroll position to stage number, with a rest at every step */
+const steps=[...document.querySelectorAll('.step')],texts=steps.map(e=>e.firstElementChild),work=document.querySelector('#work'),foot=document.querySelector('footer');
+let tops=[],coverFrom=0,coverTo=0,W=0,HT=0,dist=14,wide=true;
+const topOf=e=>e.getBoundingClientRect().top+scrollY;
+function measure(){
+  W=innerWidth;HT=document.querySelector('#scene').clientHeight;wide=W>=900;
+  tops=steps.map(topOf);coverFrom=topOf(work);coverTo=topOf(foot)-HT;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,wide?2:1.75));renderer.setSize(W,HT,false);
+  const asp=W/HT;dist=Math.max(wide?13.5:15,(wide?6.9/(.62*asp):6.3/asp)/.63);
+  camera.aspect=asp;camera.setViewOffset(W,HT,wide?-W*.19:0,wide?0:HT*.21,W,HT);camera.updateProjectionMatrix();
+  scene.fog.near=dist+2;scene.fog.far=dist+20;
+}
+addEventListener('resize',measure);new ResizeObserver(measure).observe(document.body);measure();
+const mouse={x:0,y:0,on:false};let mx=0,my=0;
+addEventListener('pointermove',e=>{mouse.x=e.clientX/W*2-1;mouse.y=1-e.clientY/HT*2;mouse.on=e.pointerType==='mouse'},{passive:true});
+const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,0,1),0),hit=new T.Vector3(),ndc=new T.Vector2();
+const A={p:new T.Vector3(),q:new T.Quaternion()},B={p:new T.Vector3(),q:new T.Quaternion()},M=new T.Matrix4(),SC=new T.Vector3();
+const ease=t=>t*t*(3-2*t);
+let at=null,time=9,last=0;
+
+renderer.setAnimationLoop(ms=>{
+  const dt=Math.min(.05,(ms-last)/1000);last=ms;
+  if(scrollY>coverFrom+4&&scrollY<coverTo-4){at=null;return} /* solid sections cover the scene */
+  if(!still)time+=dt;
+  /* on phones the text leaves over the sheets, so it fades as it goes */
+  for(const d of texts)d.style.opacity=wide?1:clamp(1+d.getBoundingClientRect().top/(HT*.2),0,1);
+  let goal=0;
+  if(scrollY<coverFrom)for(const t of tops)goal+=clamp((scrollY-t+HT*.95)/(HT*.85),0,1);
+  if(still)goal=Math.round(goal);
+  at=at===null||still?goal:lerp(at,goal,1-Math.exp(-dt*7));
+  if(Math.abs(at-goal)<.0005)at=goal;
+  const s0=Math.min(STAGES-1,Math.floor(at)),s1=Math.min(STAGES-1,s0+1),f=at-s0;
+  const k=still?1:1-Math.exp(-dt*4);mx=lerp(mx,still?0:mouse.x,k);my=lerp(my,still?0:mouse.y,k);
+  const flat=1-ease(clamp(at,0,1));
+  camera.position.set(mx*.9,my*.6,dist);camera.lookAt(0,0,0);
+  world.rotation.set(flat*.5,flat*(.25+(still?0:Math.sin(time*.12)*.18))+mx*.05,0);
+  world.updateMatrixWorld();
+
+  const hover=mouse.on&&!still&&at>.6&&at<2.5;
+  if(hover){ray.setFromCamera(ndc.set(mouse.x,mouse.y),camera);if(!ray.ray.intersectPlane(plane,hit))hit.set(99,99,0)}
+  for(let i=0;i<N;i++){
+    const o=S[i],t=ease(clamp(f*1.55-o.delay*.55,0,1));
+    live(i,s0,time,A);
+    if(t>0){
+      live(i,s1,time,B);
+      A.p.lerp(B.p,t);A.q.slerp(B.q,t);A.s=lerp(A.s,B.s,t);A.hl=lerp(A.hl,B.hl,clamp(t*2-1,0,1));A.fade=lerp(A.fade,B.fade,t);
+      const arc=Math.sin(t*Math.PI);A.curl=lerp(A.curl,B.curl,t)+arc*1.1*o.b;
+      if(s0===0){A.p.z+=arc*2*o.b;A.p.x+=arc*Math.cos(o.a)*1.4;A.p.y+=arc*Math.sin(o.a)*1.2}
+    }
+    if(at>.9&&!still){A.p.y+=Math.sin(time*.8+o.a)*.025;A.curl+=Math.sin(time*.9+o.a)*.05}
+    const near=hover?Math.max(0,1-Math.hypot(A.p.x-hit.x,A.p.y-hit.y)/1.5):0;
+    o.lift=lerp(o.lift,near,.14);if(o.lift>.002){A.p.z+=o.lift*.9;A.curl+=o.lift*.5}
+    M.compose(A.p,A.q,SC.setScalar(Math.max(A.s,.0001)));sheets.setMatrixAt(i,M);
+    aLook.setXYZW(i,A.curl,A.hl,o.tone,A.fade);
+  }
+  sheets.instanceMatrix.needsUpdate=aLook.needsUpdate=true;
+
+  const tie=clamp((at-3.6)/.4,0,1)*(1-clamp((at-4.05)/.25,0,1));
+  thread.visible=tie>.01;thread.geometry.setDrawRange(0,Math.floor(threadLen*tie/48)*48);
+  pins.forEach((m,h)=>{m.scale.setScalar(Math.max(.0001,smoothstep(tie,h/3*.9,h/3*.9+.1)))});
+  const w=ease(clamp((at-4.25)/.75,0,1));answer.visible=w>.01;
+  answer.position.set(.1,lerp(-7,-.1,w),.9);answer.rotation.set(lerp(-.9,0,w),lerp(.5,-.1,w)+mx*.08,lerp(.3,.015,w));answer.scale.setScalar(3.75);
+  renderer.render(scene,camera);
+});
+}catch(e){console.error(e);root.classList.add('no3d')}
+</script>
+</body>
+</html>
